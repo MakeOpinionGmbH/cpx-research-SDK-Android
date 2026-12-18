@@ -23,7 +23,7 @@ Demos for Java and Kotlin can be found [here](https://github.com/MakeOpinionGmbH
 
 # Prerequisites
 
-- Android SDK 21 (Lollipop) or newer
+- Android SDK 24 or newer
 
 # Preview
 
@@ -46,7 +46,7 @@ Demos for Java and Kotlin can be found [here](https://github.com/MakeOpinionGmbH
 
 ```gradle
 dependencies {
-	implementation 'com.github.MakeOpinionGmbH:cpx-research-SDK-Android:1.8.3'
+	implementation 'com.github.MakeOpinionGmbH:cpx-research-SDK-Android:1.8.4'
 }
 ```
 
@@ -73,10 +73,13 @@ CPXWebViewConfiguration webConf = new CPXWebViewConfiguration(
         CPXWebViewConfiguration.ShowConfirmationDialog.SURVEY_AND_SURVEYLIST
 );
 
+CPXUserInformation information = new CPXUserInformation(new Date(), Gender.male, "us", "test");
+
 CPXConfiguration config = new CPXConfigurationBuilder("<Your app id>",
         "<Your external user id>",
         "<Your secure hash>",
         style)
+        .withUserInformation(information)
         //.withSubId1("subId1")
         //.withSubId2("subId2")
         //.withEmail("user@email.com")
@@ -240,6 +243,12 @@ Access all current unpaid transactions for the user
 
 ```java
 List<TransactionItem> transactions = ((CPXApplication) getApplication()).getCpxResearch().getUnpaidTransactions();
+```
+
+Update the user information
+
+```java
+app.getCpxResearch().updateUserInformation(information);
 ```
 
 ## How to add an own application class

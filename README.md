@@ -23,7 +23,7 @@ Demos for Java and Kotlin can be found [here](https://github.com/MakeOpinionGmbH
 
 # Prerequisites
 
-- Android SDK 21 (Lollipop) or newer
+- Android SDK 24 or newer
 
 # Preview
 
@@ -46,7 +46,7 @@ Demos for Java and Kotlin can be found [here](https://github.com/MakeOpinionGmbH
 
 ```gradle
 dependencies {
-	implementation 'com.github.MakeOpinionGmbH:cpx-research-SDK-Android:1.8.3'
+	implementation 'com.github.MakeOpinionGmbH:cpx-research-SDK-Android:1.8.4'
 }
 ```
 
@@ -67,11 +67,18 @@ val style = CPXStyleConfiguration(
             "ffaf20",
             true)
 
+val userInformation = CPXUserInformation(
+            birthdate = Date(),
+            gender = Gender.male,
+            country = "us",
+            zip = "test")
+
 val config = CPXConfigurationBuilder(
             "<Your app id>",
             "<Your external user id>",
             "<Your secure hash>",
             style)
+            .withUserInformation(userInformation)
             //.withSubId1("subId1")
             //.withSubId2("subId2")
             //.withEmail("user@email.com")
@@ -252,6 +259,19 @@ Access all current unpaid transactions for the user
 ```kotlin
 (activity?.application as? CPXApplication)?.let { app ->
     val transactions = app.cpxResearch().unpaidTransactions
+}
+```
+
+Update the user information
+```kotlin
+(application as? CPXApplication)?.cpxResearch()?.let {
+    val userInformation = CPXUserInformation(
+        birthdate = Date(),
+        gender = Gender.male,
+        country = "de",
+        zip = "12345")
+
+    it.updateUserInformation(userInformation)
 }
 ```
 

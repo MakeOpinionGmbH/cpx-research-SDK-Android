@@ -252,6 +252,10 @@ class CPXResearch(private val configuration: CPXConfiguration) {
         _listeners.remove(listener)
     }
 
+    fun updateUserInformation(information: CPXUserInformation?) {
+        configuration.userInformation = information
+    }
+
     /**
      * Activated/Deactivates the debug log mode. Logs are kept only in memory.
      *
